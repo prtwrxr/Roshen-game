@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Солодка експедиція: ROSHEN · Географія навколо нас</title>
+
+  <!-- Підключення Tailwind CSS для адаптивної сітки та утиліт -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Підключення Google Fonts із підтримкою кирилиці -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       ФІРМОВА ПАЛІТРА ТА ДИЗАЙН-ТОКЕНИ ROSHEN
+       ============================================================ */
+    :root {
+      --roshen-burgundy: #9E1B32;
+      --roshen-burgundy-dark: #741022;
+      --roshen-burgundy-light: #C22843;
+      --roshen-chocolate: #3B1E14;
+      --roshen-chocolate-soft: #593122;
+      --roshen-gold: #D4AF37;
+      --roshen-gold-light: #F4DC82;
+      --roshen-gold-dark: #A6821E;
+      --roshen-cream: #FFF8F0;
+      --roshen-cream-deep: #F6E9D8;
+      --status-green: #1E8449;
+      --status-red: #C0392B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--roshen-chocolate);
+      background-color: var(--roshen-cream);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(158, 27, 50, 0.12) 0%, transparent 45%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(59, 30, 20, 0.02) 0px,
+          rgba(59, 30, 20, 0.02) 12px,
+          transparent 12px,
+          transparent 24px
+        );
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Контейнер застосунку (mobile-first, по центру на десктопі) */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Елегантні картки у фірмовому стилі */
+    .brand-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 24px;
+      box-shadow:
+        0 14px 32px -10px rgba(59, 30, 20, 0.16),
+        0 2px 6px rgba(212, 175, 55, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Золотий градієнтний текст та бейджі */
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #F5DF89 0%, #D4AF37 50%, #A9831D 100%);
+    }
+
+    .burgundy-gradient-bg {
+      background: linear-gradient(145deg, #B5233D 0%, #9E1B32 52%, #721022 100%);
+    }
+
+    .chocolate-gradient-bg {
+      background: linear-gradient(145deg, #522B1E 0%, #3B1E14 60%, #24100A 100%);
+    }
+
+    /* Об'ємні ігрові кнопки */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #BA2540 0%, #9E1B32 55%, #7B1124 100%);
+      color: #FFF8F0;
+      border: 2px solid #D4AF37;
+      border-radius: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow:
+        0 6px 0 #5E0B1A,
+        0 12px 24px rgba(158, 27, 50, 0.34),
+        inset 0 1px 1px rgba(255, 240, 200, 0.45);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 244, 204, 0.35) 50%,
+        transparent 100%
+      );
+      animation: shimmerSweep 3.2s infinite;
+      pointer-events: none;
+    }
+
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #5E0B1A,
+        0 5px 12px rgba(158, 27, 50, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #F3DC84 0%, #D4AF37 60%, #B38D20 100%);
+      color: #3B1E14;
+      border: 2px solid #FFF2BE;
+      border-radius: 16px;
+      font-weight: 800;
+      box-shadow:
+        0 5px 0 #8E6D14,
+        0 10px 18px rgba(166, 130, 30, 0.3);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+
+    .btn-gold:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #8E6D14;
+    }
+
+    /* Кнопки відповідей у квізі */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: #FFFDF9;
+      border: 2px solid #E8D5BD;
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: var(--roshen-chocolate);
+      box-shadow: 0 4px 0 #E5D1B8;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--roshen-gold);
+      background: #FFF8EC;
+    }
+
+    .quiz-option:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #E5D1B8;
+    }
+
+    .quiz-option.correct {
+      background: #EAF8F0;
+      border-color: #1E8449;
+      color: #145A32;
+      box-shadow: 0 4px 0 #A9DFBF;
+    }
+
+    .quiz-option.wrong {
+      background: #FDEDEC;
+      border-color: #C0392B;
+      color: #78281F;
+      box-shadow: 0 4px 0 #F5B7B1;
+    }
+
+    .quiz-option.dimmed {
+      opacity: 0.55;
+    }
+
+    /* Кнопки Правда / Міф */
+    .tf-btn {
+      border-radius: 20px;
+      padding: 16px 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+
+    .tf-btn-true {
+      background: linear-gradient(180deg, #27AE60 0%, #1E8449 100%);
+      color: #FFFFFF;
+      border: 2px solid #82E0AA;
+      box-shadow: 0 6px 0 #145A32, 0 10px 18px rgba(30, 132, 73, 0.25);
+    }
+
+    .tf-btn-true:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #145A32;
+    }
+
+    .tf-btn-false {
+      background: linear-gradient(180deg, #C0392B 0%, #9E1B32 100%);
+      color: #FFFFFF;
+      border: 2px solid #F1948A;
+      box-shadow: 0 6px 0 #641E16, 0 10px 18px rgba(158, 27, 50, 0.25);
+    }
+
+    .tf-btn-false:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #641E16;
+    }
+
+    /* ============================================================
+       КОНВЕЄР БРЕНДІВ (ЕТАП 2)
+       ============================================================ */
+    .conveyor-stage {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #2D160E 0%, #3B1E14 50%, #26110A 100%);
+      border: 3px solid var(--roshen-gold);
+      box-shadow:
+        0 14px 28px rgba(59, 30, 20, 0.28),
+        inset 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .conveyor-lane {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      border-top: 2px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+    }
+
+    /* Рухома текстура стрічки конвеєра */
+    .belt-surface {
+      position: absolute;
+      inset: 8px 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #49281C 0px,
+        #49281C 22px,
+        #3A1E14 22px,
+        #3A1E14 44px
+      );
+      border-top: 3px solid #6F4535;
+      border-bottom: 3px solid #220F08;
+      opacity: 0.92;
+    }
+
+    .belt-move-right {
+      animation: beltRight 0.9s linear infinite;
+    }
+
+    .belt-move-left {
+      animation: beltLeft 0.9s linear infinite;
+    }
+
+    /* Картка солодощів на конвеєрі */
+    .candy-card {
+      position: absolute;
+      top: 12px;
+      height: 88px;
+      width: 126px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #FFFDF8 0%, #F7EBDA 100%);
+      border: 2.5px solid #D4AF37;
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.38),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      will-change: transform;
+      z-index: 5;
+      transition: filter 0.1s ease;
+    }
+
+    .candy-card:active {
+      filter: brightness(0.95);
+    }
+
+    .candy-card.hit-good {
+      background: linear-gradient(160deg, #E8F8F0 0%, #C6F0D8 100%);
+      border-color: #27AE60;
+      animation: popGood 0.28s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .candy-card.hit-bad {
+      background: linear-gradient(160deg, #FDEDEC 0%, #F5B7B1 100%);
+      border-color: #C0392B;
+      animation: popBad 0.32s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Спливаючі бали */
+    .floating-pop {
+      position: absolute;
+      font-weight: 900;
+      font-size: 1.1rem;
+      pointer-events: none;
+      z-index: 30;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      animation: floatUpFade 0.72s ease-out forwards;
+    }
+
+    /* ============================================================
+       АНІМАЦІЇ
+       ============================================================ */
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      45% { left: 140%; }
+      100% { left: 140%; }
+    }
+
+    @keyframes beltRight {
+      from { background-position: 0 0; }
+      to { background-position: 44px 0; }
+    }
+
+    @keyframes beltLeft {
+      from { background-position: 44px 0; }
+      to { background-position: 0 0; }
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .screen-enter {
+      animation: fadeSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-0.5deg); }
+      40% { transform: translateX(7px) rotate(0.5deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake-active {
+      animation: screenShake 0.34s ease-in-out;
+    }
+
+    @keyframes popGood {
+      0% { transform: var(--card-tx) scale(1); opacity: 1; }
+      45% { transform: var(--card-tx) scale(1.16); opacity: 1; }
+      100% { transform: var(--card-tx) scale(0.5); opacity: 0; }
+    }
+
+    @keyframes popBad {
+      0% { transform: var(--card-tx) scale(1); opacity: 1; }
+      35% { transform: var(--card-tx) scale(0.9) rotate(-8deg); opacity: 0.9; }
+      100% { transform: var(--card-tx) scale(0.6) rotate(8deg); opacity: 0; }
+    }
+
+    @keyframes floatUpFade {
+      0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-slow {
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    /* Полотно для конфетті на фінальному екрані */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Полотно для святкового конфетті -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Головний контейнер мобільної гри -->
+  <div id="app-root" class="app-shell px-4 py-3 sm:py-5">
+
+    <!-- ============================================================
+         ВЕРХНЯ ПАНЕЛЬ (HUD): бренд, прогрес етапів, рахунок, звук
+         ============================================================ -->
+    <header class="flex items-center justify-between gap-2 mb-3">
+      <!-- Міні-бейдж ROSHEN -->
+      <div class="flex items-center gap-2">
+        <div class="burgundy-gradient-bg px-3 py-1.5 rounded-full border border-[#D4AF37] shadow-md flex items-center gap-1.5">
+          <span class="text-sm leading-none" aria-hidden="true">🍫</span>
+          <span class="font-display font-extrabold text-[#FFF8F0] tracking-wider text-xs">ROSHEN</span>
+        </div>
+      </div>
+
+      <!-- Індикатор трьох етапів (прихований на старті) -->
+      <div id="hud-stages" class="hidden items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-full border border-[#D4AF37]/40 shadow-sm">
+        <span id="dot-stage-1" class="w-2.5 h-2.5 rounded-full bg-[#D4AF37]/30 transition-all"></span>
+        <span id="dot-stage-2" class="w-2.5 h-2.5 rounded-full bg-[#D4AF37]/30 transition-all"></span>
+        <span id="dot-stage-3" class="w-2.5 h-2.5 rounded-full bg-[#D4AF37]/30 transition-all"></span>
+      </div>
+
+      <!-- Рахунок + кнопка звуку -->
+      <div class="flex items-center gap-2">
+        <div id="hud-score-wrap" class="hidden items-center gap-1 bg-[#3B1E14] text-[#F4DC82] px-3 py-1.5 rounded-full border border-[#D4AF37]/70 shadow-sm text-xs font-extrabold">
+          <span>★</span>
+          <span id="hud-score">0</span>
+        </div>
+
+        <button
+          id="btn-sound-toggle"
+          type="button"
+          aria-label="Увімкнути або вимкнути звук"
+          title="Звукові ефекти"
+          class="w-10 h-10 rounded-full bg-white/90 border-2 border-[#D4AF37]/60 text-[#3B1E14] flex items-center justify-center shadow-sm active:scale-95 transition-transform cursor-pointer"
+        >
+          <!-- Іконка звуку оновлюється через JS -->
+          <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden text-[#9E1B32]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 9l-6 6M16 9l6 6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         ОСНОВНА ОБЛАСТЬ ЕКРАНІВ
+         ============================================================ -->
+    <main class="flex-1 flex flex-col justify-center pb-4">
+
+      <!-- ==========================================================
+           ЕКРАН 0: СТАРТОВИЙ ЕКРАН
+           ========================================================== -->
+      <section id="screen-start" class="brand-card p-5 sm:p-6 text-center screen-enter">
+        <!-- Фірмовий логотипний SVG-бейдж ROSHEN -->
+        <div class="flex justify-center mb-4">
+          <div class="float-slow relative">
+            <svg viewBox="0 0 240 106" class="w-56 h-auto drop-shadow-md" role="img" aria-label="Логотипний бейдж ROSHEN">
+              <defs>
+                <linearGradient id="badgeBurgundy" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C22641" />
+                  <stop offset="50%" stop-color="#9E1B32" />
+                  <stop offset="100%" stop-color="#6D0F20" />
+                </linearGradient>
+                <linearGradient id="badgeGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#F7E396" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#A8821D" />
+                </linearGradient>
+              </defs>
+              <!-- Золоті крильця-стрічки -->
+              <path d="M12 53 L34 38 L34 68 Z" fill="url(#badgeGold)" opacity="0.92" />
+              <path d="M228 53 L206 38 L206 68 Z" fill="url(#badgeGold)" opacity="0.92" />
+              <!-- Основний овальний медальйон -->
+              <rect x="24" y="14" width="192" height="78" rx="39" fill="url(#badgeBurgundy)" stroke="url(#badgeGold)" stroke-width="4" />
+              <rect x="31" y="21" width="178" height="64" rx="32" fill="none" stroke="#F4DC82" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7" />
+              <!-- Декоративні зірочки -->
+              <text x="120" y="36" text-anchor="middle" fill="#F4DC82" font-size="10" font-family="Montserrat, sans-serif" font-weight="700" letter-spacing="4">★ UKRAINE ★</text>
+              <!-- Назва корпорації -->
+              <text x="120" y="65" text-anchor="middle" fill="#FFF8F0" font-size="31" font-family="Playfair Display, Georgia, serif" font-weight="900" letter-spacing="2.5">ROSHEN</text>
+              <text x="120" y="79" text-anchor="middle" fill="#F4DC82" font-size="7.5" font-family="Montserrat, sans-serif" font-weight="700" letter-spacing="2.2">CONFECTIONERY CORPORATION</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Заголовок гри -->
+        <div class="inline-block px-3 py-1 rounded-full bg-[#9E1B32]/10 border border-[#9E1B32]/25 text-[#9E1B32] text-xs font-extrabold uppercase tracking-wider mb-2">
+          Інтерактивна гра · 1–2 хвилини
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-black text-[#3B1E14] leading-tight mb-2">
+          Солодка експедиція:<br />
+          <span class="text-[#9E1B32]">ROSHEN</span>
+        </h1>
+        <p class="text-sm sm:text-base text-[#593122] leading-relaxed mb-5 px-1">
+          Вирушай у мандрівку географією та смаками найбільшої кондитерської корпорації України! Пройди 3 яскраві етапи та здобудь звання головного шоколатьє.
+        </p>
+
+        <!-- Міні-огляд 3 етапів -->
+        <div class="grid grid-cols-3 gap-2 mb-5 text-left">
+          <div class="bg-[#FFF8F0] border border-[#D4AF37]/40 rounded-2xl p-2.5 text-center">
+            <div class="text-xl mb-0.5">🗺️</div>
+            <div class="text-[11px] font-extrabold text-[#9E1B32]">Етап 1</div>
+            <div class="text-[11px] font-semibold text-[#3B1E14] leading-tight">Швидкий квіз</div>
+          </div>
+          <div class="bg-[#FFF8F0] border border-[#D4AF37]/40 rounded-2xl p-2.5 text-center">
+            <div class="text-xl mb-0.5">🍬</div>
+            <div class="text-[11px] font-extrabold text-[#9E1B32]">Етап 2</div>
+            <div class="text-[11px] font-semibold text-[#3B1E14] leading-tight">Конвеєр брендів</div>
+          </div>
+          <div class="bg-[#FFF8F0] border border-[#D4AF37]/40 rounded-2xl p-2.5 text-center">
+            <div class="text-xl mb-0.5">✨</div>
+            <div class="text-[11px] font-extrabold text-[#9E1B32]">Етап 3</div>
+            <div class="text-[11px] font-semibold text-[#3B1E14] leading-tight">Правда чи міф</div>
+          </div>
+        </div>
+
+        <!-- Велика кнопка старту -->
+        <button id="btn-start-game" type="button" class="btn-primary w-full py-4 text-lg flex items-center justify-center gap-2 mb-4">
+          <span>Почати гру</span>
+          <span aria-hidden="true">🚀</span>
+        </button>
+
+        <!-- Підпис автора та виставки -->
+        <div class="pt-3 border-t border-[#D4AF37]/30 text-xs text-[#593122] font-semibold">
+          Проєкт «Географія навколо нас» · <span class="text-[#9E1B32] font-bold">Новіков Дмитро, 22-Е група</span>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+           ЕТАП 1: ШВИДКИЙ КВІЗ (5 ПИТАНЬ)
+           ========================================================== -->
+      <section id="screen-quiz" class="hidden brand-card p-5 screen-enter">
+        <!-- Заголовок етапу і прогрес -->
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-3 py-1 rounded-full bg-[#9E1B32] text-[#FFF8F0] text-xs font-extrabold tracking-wide">
+            ЕТАП 1 · ШВИДКИЙ КВІЗ
+          </span>
+          <span id="quiz-counter" class="text-xs font-extrabold text-[#593122]">
+            Питання 1 / 5
+          </span>
+        </div>
+
+        <!-- Прогрес-бар квізу -->
+        <div class="w-full h-2.5 bg-[#F2E4D2] rounded-full overflow-hidden mb-4 border border-[#D4AF37]/30">
+          <div id="quiz-progress-bar" class="h-full gold-gradient-bg rounded-full transition-all duration-300" style="width: 20%;"></div>
+        </div>
+
+        <!-- Картка запитання -->
+        <div class="bg-[#FFF8F0] border border-[#D4AF37]/45 rounded-2xl p-4 mb-4">
+          <h2 id="quiz-question" class="text-base sm:text-lg font-extrabold text-[#3B1E14] leading-snug">
+            Запитання завантажується...
+          </h2>
+        </div>
+
+        <!-- Варіанти відповідей -->
+        <div id="quiz-options" class="flex flex-col gap-2.5 mb-4"></div>
+
+        <!-- Блок миттєвого фідбеку -->
+        <div id="quiz-feedback" class="hidden rounded-2xl p-3.5 mb-3 text-sm leading-snug border-2">
+          <div id="quiz-feedback-title" class="font-extrabold mb-1"></div>
+          <p id="quiz-feedback-text" class="text-xs sm:text-sm font-medium m-0"></p>
+        </div>
+
+        <!-- Кнопка переходу до наступного питання -->
+        <button id="btn-quiz-next" type="button" class="hidden btn-primary w-full py-3.5 text-base">
+          Далі →
+        </button>
+      </section>
+
+      <!-- ==========================================================
+           ЕТАП 2 (ПЕРЕДМОВА): ПРАВИЛА КОНВЕЄРА БРЕНДІВ
+           ========================================================== -->
+      <section id="screen-conveyor-intro" class="hidden brand-card p-5 text-center screen-enter">
+        <div class="inline-block px-3 py-1 rounded-full bg-[#9E1B32] text-[#FFF8F0] text-xs font-extrabold tracking-wide mb-3">
+          ЕТАП 2 · АРКАДНА МІНІ-ГРА
+        </div>
+        <div class="text-5xl mb-2 float-slow">🏭🍬</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-[#3B1E14] mb-2">
+          Конвеєр брендів
+        </h2>
+        <p class="text-sm text-[#593122] leading-relaxed mb-4">
+          У тебе є <strong>20 секунд</strong> на шоколадній фабриці! Натискай <strong>ТІЛЬКИ</strong> на продукцію <strong>ROSHEN</strong> і пропускай солодощі інших компаній.
+        </p>
+
+        <!-- Підказка з прикладами -->
+        <div class="grid grid-cols-2 gap-2.5 mb-5 text-xs text-left">
+          <div class="bg-[#EAF8F0] border border-[#27AE60]/40 rounded-2xl p-3">
+            <div class="font-extrabold text-[#1E8449] mb-1">✅ Натискай ROSHEN:</div>
+            <div class="text-[#145A32] font-medium leading-snug">
+              Київський торт, Шалена бджілка, Lacmi, Johnny Krocker, Ромашка, Корівка, Біма-Бом, Червоний мак
+            </div>
+          </div>
+          <div class="bg-[#FDEDEC] border border-[#C0392B]/35 rounded-2xl p-3">
+            <div class="font-extrabold text-[#C0392B] mb-1">⛔ Пропускай інші:</div>
+            <div class="text-[#78281F] font-medium leading-snug">
+              Snickers, Haribo, Oreo, Milka, KitKat, Twix
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-start-conveyor" type="button" class="btn-primary w-full py-4 text-base">
+          Запустити конвеєр! ⚡
+        </button>
+      </section>
+
+      <!-- ==========================================================
+           ЕТАП 2 (ГРА): КОНВЕЄР БРЕНДІВ (20 СЕКУНД)
+           ========================================================== -->
+      <section id="screen-conveyor" class="hidden brand-card p-4 screen-enter">
+        <!-- Верхній рядок: таймер, комбо, життя -->
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-1.5 bg-[#FFF8F0] border border-[#D4AF37]/50 px-3 py-1 rounded-full">
+            <span class="text-sm">⏱️</span>
+            <span id="conveyor-timer" class="font-extrabold text-sm text-[#9E1B32] tabular-nums">20.0с</span>
+          </div>
+
+          <div id="conveyor-combo" class="px-3 py-1 rounded-full gold-gradient-bg text-[#3B1E14] text-xs font-black shadow-sm transition-transform">
+            Комбо x1
+          </div>
+
+          <div id="conveyor-lives" class="flex items-center gap-0.5 text-base" aria-label="Життя">
+            ❤️❤️❤️
+          </div>
+        </div>
+
+        <!-- Смуга часу -->
+        <div class="w-full h-2.5 bg-[#F2E4D2] rounded-full overflow-hidden mb-3 border border-[#D4AF37]/30">
+          <div id="conveyor-time-bar" class="h-full burgundy-gradient-bg rounded-full" style="width: 100%;"></div>
+        </div>
+
+        <!-- Коротка інструкція над конвеєром -->
+        <div class="text-center text-xs font-bold text-[#593122] mb-2.5">
+          👆 Тисни <span class="text-[#1E8449]">ТІЛЬКИ</span> на солодощі <span class="text-[#9E1B32]">ROSHEN</span>!
+        </div>
+
+        <!-- Дводоріжковий конвеєр -->
+        <div id="conveyor-stage" class="conveyor-stage mb-3">
+          <!-- Верхня стрічка (рух праворуч) -->
+          <div class="px-3 py-1 flex items-center justify-between bg-[#24100A] text-[10px] font-bold text-[#D4AF37] tracking-wider uppercase">
+            <span>Лінія №1 · Цех Київ</span>
+            <span>➔ ➔ ➔</span>
+          </div>
+          <div id="conveyor-lane-0" class="conveyor-lane">
+            <div class="belt-surface belt-move-right"></div>
+          </div>
+
+          <!-- Розділювач -->
+          <div class="px-3 py-1 flex items-center justify-between bg-[#24100A] text-[10px] font-bold text-[#D4AF37] tracking-wider uppercase">
+            <span>⬅ ⬅ ⬅</span>
+            <span>Лінія №2 · Цех Вінниця</span>
+          </div>
+
+          <!-- Нижня стрічка (рух ліворуч) -->
+          <div id="conveyor-lane-1" class="conveyor-lane">
+            <div class="belt-surface belt-move-left"></div>
+          </div>
+        </div>
+
+        <!-- Міні-статистика поточного раунду -->
+        <div class="flex items-center justify-between text-xs font-bold text-[#593122] bg-[#FFF8F0] rounded-xl px-3.5 py-2 border border-[#D4AF37]/35">
+          <span>Зібрано ROSHEN: <strong id="conveyor-caught" class="text-[#1E8449]">0</strong></span>
+          <span>Помилок: <strong id="conveyor-mistakes" class="text-[#C0392B]">0</strong></span>
+        </div>
+
+        <!-- Підсумок конвеєра після завершення часу (з'являється плавно) -->
+        <div id="conveyor-done-box" class="hidden mt-3 bg-[#FFF8F0] border-2 border-[#D4AF37] rounded-2xl p-3.5 text-center screen-enter">
+          <div id="conveyor-done-title" class="font-extrabold text-base text-[#3B1E14] mb-1">Зміну завершено!</div>
+          <p id="conveyor-done-desc" class="text-xs text-[#593122] mb-3"></p>
+          <button id="btn-to-stage-3" type="button" class="btn-primary w-full py-3.5 text-base">
+            До фінального етапу →
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+           ЕТАП 3: ПРАВДА ЧИ МІФ (3 ТВЕРДЖЕННЯ)
+           ========================================================== -->
+      <section id="screen-tf" class="hidden brand-card p-5 screen-enter">
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-3 py-1 rounded-full bg-[#9E1B32] text-[#FFF8F0] text-xs font-extrabold tracking-wide">
+            ЕТАП 3 · ПРАВДА ЧИ МІФ
+          </span>
+          <span id="tf-counter" class="text-xs font-extrabold text-[#593122]">
+            Факт 1 / 3
+          </span>
+        </div>
+
+        <!-- Прогрес-бар етапу 3 -->
+        <div class="w-full h-2.5 bg-[#F2E4D2] rounded-full overflow-hidden mb-4 border border-[#D4AF37]/30">
+          <div id="tf-progress-bar" class="h-full gold-gradient-bg rounded-full transition-all duration-300" style="width: 33%;"></div>
+        </div>
+
+        <!-- Картка твердження -->
+        <div class="bg-[#FFF8F0] border-2 border-[#D4AF37]/55 rounded-2xl p-5 mb-5 text-center relative">
+          <div id="tf-emoji" class="text-4xl mb-2">🎂</div>
+          <p id="tf-statement" class="text-base sm:text-lg font-extrabold text-[#3B1E14] leading-snug m-0">
+            Твердження завантажується...
+          </p>
+        </div>
+
+        <!-- Дві великі кнопки вибору -->
+        <div id="tf-buttons" class="grid grid-cols-2 gap-3 mb-4">
+          <button id="btn-tf-true" type="button" class="tf-btn tf-btn-true">
+            <span class="text-2xl">✅</span>
+            <span>ПРАВДА</span>
+          </button>
+          <button id="btn-tf-false" type="button" class="tf-btn tf-btn-false">
+            <span class="text-2xl">❌</span>
+            <span>МІФ</span>
+          </button>
+        </div>
+
+        <!-- Блок пояснення після вибору -->
+        <div id="tf-feedback" class="hidden rounded-2xl p-3.5 mb-3 text-sm leading-snug border-2">
+          <div id="tf-feedback-title" class="font-extrabold mb-1"></div>
+          <p id="tf-feedback-text" class="text-xs sm:text-sm font-medium m-0"></p>
+        </div>
+
+        <button id="btn-tf-next" type="button" class="hidden btn-primary w-full py-3.5 text-base">
+          Наступний факт →
+        </button>
+      </section>
+
+      <!-- ==========================================================
+           ФІНАЛЬНИЙ ЕКРАН: РЕЗУЛЬТАТИ, ЗВАННЯ, КОНФЕТТІ
+           ========================================================== -->
+      <section id="screen-result" class="hidden brand-card p-5 sm:p-6 text-center screen-enter">
+        <div class="inline-block px-3 py-1 rounded-full gold-gradient-bg text-[#3B1E14] text-xs font-black uppercase tracking-wider mb-3 shadow-sm">
+          Експедицію завершено!
+        </div>
+
+        <!-- Емблема звання -->
+        <div id="result-badge-icon" class="text-6xl mb-1 float-slow">🏆</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-[#9E1B32] mb-1">Твоє звання</div>
+        <h2 id="result-rank" class="font-display text-2xl sm:text-3xl font-black text-[#3B1E14] mb-2">
+          Головний шоколатьє
+        </h2>
+        <p id="result-comment" class="text-xs sm:text-sm text-[#593122] mb-4 px-2 leading-relaxed">
+          Неймовірний результат!
+        </p>
+
+        <!-- Дві головні картки метрик -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="burgundy-gradient-bg rounded-2xl p-3.5 border border-[#D4AF37] text-[#FFF8F0] shadow-md">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#F4DC82] mb-0.5">Загальний рахунок</div>
+            <div id="result-score" class="text-3xl font-black tabular-nums">0</div>
+            <div class="text-[10px] opacity-80">балів</div>
+          </div>
+          <div class="chocolate-gradient-bg rounded-2xl p-3.5 border border-[#D4AF37] text-[#FFF8F0] shadow-md">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#F4DC82] mb-0.5">Точність</div>
+            <div id="result-accuracy" class="text-3xl font-black tabular-nums">0%</div>
+            <div class="text-[10px] opacity-80">правильних дій</div>
+          </div>
+        </div>
+
+        <!-- Деталізація за 3 етапами -->
+        <div class="bg-[#FFF8F0] border border-[#D4AF37]/45 rounded-2xl p-3 mb-5 text-xs font-semibold text-[#3B1E14] grid grid-cols-3 gap-2">
+          <div>
+            <div class="text-[#9E1B32] font-extrabold mb-0.5">Квіз</div>
+            <div id="res-stat-quiz">0 / 5</div>
+          </div>
+          <div class="border-x border-[#D4AF37]/30">
+            <div class="text-[#9E1B32] font-extrabold mb-0.5">Конвеєр</div>
+            <div id="res-stat-conveyor">0 шт.</div>
+          </div>
+          <div>
+            <div class="text-[#9E1B32] font-extrabold mb-0.5">Правда/Міф</div>
+            <div id="res-stat-tf">0 / 3</div>
+          </div>
+        </div>
+
+        <!-- Кнопка повторної гри -->
+        <button id="btn-play-again" type="button" class="btn-primary w-full py-4 text-base flex items-center justify-center gap-2 mb-4">
+          <span>Зіграти ще раз</span>
+          <span aria-hidden="true">🔄</span>
+        </button>
+
+        <!-- Підпис автора -->
+        <div class="pt-3 border-t border-[#D4AF37]/30 text-xs text-[#593122] font-semibold">
+          Виставка «Географія навколо нас»<br />
+          Автор: <span class="text-[#9E1B32] font-extrabold">Новіков Дмитро, 22-Е група</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================================================
+       ІГРОВА ЛОГІКА, АУДІО-СИНТЕЗАТОР ТА КОНФЕТТІ (JAVASCRIPT)
+       ============================================================ -->
+  <script>
+    'use strict';
+
+    /* ============================================================
+       1. СИНТЕЗАТОР ЗВУКОВИХ ЕФЕКТІВ (WEB AUDIO API)
+       ============================================================ */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+
+      /**
+       * Ініціалізація або відновлення AudioContext після взаємодії користувача
+       */
+      ensureContext() {
+        if (!this.enabled) return null;
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          return this.ctx;
+        } catch (err) {
+          return null;
+        }
+      },
+
+      /**
+       * Програє одну ноту із плавною огинаючою (ADSR)
+       */
+      playTone(freq, duration = 0.14, type = 'sine', volume = 0.14, delay = 0) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (err) {
+          // Безпечно ігноруємо обмеження браузера
+        }
+      },
+
+      click() {
+        this.playTone(540, 0.06, 'triangle', 0.1);
+      },
+
+      correct() {
+        this.playTone(523.25, 0.12, 'triangle', 0.14, 0);     // C5
+        this.playTone(659.25, 0.12, 'triangle', 0.14, 0.07);  // E5
+        this.playTone(783.99, 0.22, 'sine', 0.16, 0.14);      // G5
+      },
+
+      wrong() {
+        this.playTone(210, 0.14, 'sawtooth', 0.1, 0);
+        this.playTone(155, 0.22, 'sawtooth', 0.1, 0.1);
+      },
+
+      comboCatch(comboLevel) {
+        const baseFreq = Math.min(880, 480 + comboLevel * 55);
+        this.playTone(baseFreq, 0.09, 'triangle', 0.13, 0);
+        this.playTone(baseFreq * 1.25, 0.14, 'sine', 0.14, 0.055);
+      },
+
+      stageComplete() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 0.18, 'triangle', 0.13, idx * 0.085);
+        });
+      },
+
+      victoryFanfare() {
+        const melody = [
+          { f: 523.25, d: 0.14, t: 0.0 },
+          { f: 659.25, d: 0.14, t: 0.11 },
+          { f: 783.99, d: 0.14, t: 0.22 },
+          { f: 1046.5, d: 0.36, t: 0.34 },
+          { f: 783.99, d: 0.14, t: 0.54 },
+          { f: 1046.5, d: 0.45, t: 0.68 }
+        ];
+        melody.forEach((m) => this.playTone(m.f, m.d, 'triangle', 0.14, m.t));
+      }
+    };
+
+    /* ============================================================
+       2. ДАНІ ГРИ (КВІЗ, КОНВЕЄР, ПРАВДА ЧИ МІФ)
+       ============================================================ */
+
+    // Етап 1: 5 запитань швидкого квізу
+    const QUIZ_DATA = [
+      {
+        question: 'У якому році засновано кондитерську корпорацію ROSHEN?',
+        options: [
+          { text: '1996 рік', isCorrect: true },
+          { text: '1991 рік', isCorrect: false },
+          { text: '2002 рік', isCorrect: false },
+          { text: '1988 рік', isCorrect: false }
+        ],
+        explanation: 'Корпорацію ROSHEN засновано у 1996 році в Україні. Сьогодні вона входить до переліку провідних виробників солодощів світу.'
+      },
+      {
+        question: 'До якого сектору економіки переважно належить ROSHEN і чому?',
+        options: [
+          { text: 'Вторинний — переробляє сировину на готову продукцію на фабриках', isCorrect: true },
+          { text: 'Первинний — вирощує какао-боби та збирає цукрову тростину', isCorrect: false },
+          { text: 'Третинний — надає виключно банківські та транспортні послуги', isCorrect: false },
+          { text: 'Четвертинний — займається лише створенням ІТ-застосунків', isCorrect: false }
+        ],
+        explanation: 'Харчова та кондитерська промисловість належить до вторинного (переробного) сектору економіки, бо перетворює аграрну сировину на готові вироби.'
+      },
+      {
+        question: 'Звідки походить назва корпорації ROSHEN?',
+        options: [
+          { text: 'Від середньої частини прізвища засновника Петра Порошенка', isCorrect: true },
+          { text: 'Від назви старовинного французького містечка шоколатьє', isCorrect: false },
+          { text: 'Це абревіатура перших літер шести українських міст', isCorrect: false },
+          { text: 'Від латинського слова, що означає «солодкий аромат»', isCorrect: false }
+        ],
+        explanation: 'Назву утворили, відкинувши перший і останній склади від прізвища засновника: По-РОШЕН-ко (ROSHEN).'
+      },
+      {
+        question: 'У яких країнах Європейського Союзу працюють кондитерські фабрики ROSHEN?',
+        options: [
+          { text: 'Литва (Клайпеда) та Угорщина (Будапешт)', isCorrect: true },
+          { text: 'Польща (Краків) та Німеччина (Мюнхен)', isCorrect: false },
+          { text: 'Чехія (Прага) та Австрія (Відень)', isCorrect: false },
+          { text: 'Італія (Мілан) та Іспанія (Мадрид)', isCorrect: false }
+        ],
+        explanation: 'Окрім українських фабрик (Київ, Вінниця, Кременчук, Бориспіль), ROSHEN має виробництва в ЄС — у литовській Клайпеді та угорському Будапешті.'
+      },
+      {
+        question: 'Яка позиція корпорації ROSHEN щодо ринку росії?',
+        options: [
+          { text: 'Фабрику в Липецьку зупинено й закрито ще у 2017 році, компанія не працює на ринку РФ', isCorrect: true },
+          { text: 'Компанія продовжує постачати продукцію через треті країни', isCorrect: false },
+          { text: 'Підприємство в РФ працює під іншою назвою', isCorrect: false },
+          { text: 'Роботу на ринку РФ припинили лише у 2024 році', isCorrect: false }
+        ],
+        explanation: 'Липецьку фабрику повністю зупинили та законсервували у 2017 році. Корпорація принципово не працює на ринку держави-агресора.'
+      }
+    ];
+
+    // Етап 2: Солодощі на конвеєрі (ROSHEN та сторонні бренди)
+    const ROSHEN_CANDIES = [
+      { name: 'Київський торт', emoji: '🎂', isRoshen: true },
+      { name: 'Шалена бджілка', emoji: '🐝', isRoshen: true },
+      { name: 'Lacmi', emoji: '🍫', isRoshen: true },
+      { name: 'Johnny Krocker', emoji: '🧇', isRoshen: true },
+      { name: 'Ромашка', emoji: '🌼', isRoshen: true },
+      { name: 'Корівка', emoji: '🐄', isRoshen: true },
+      { name: 'Біма-Бом', emoji: '🍬', isRoshen: true },
+      { name: 'Червоний мак', emoji: '🌺', isRoshen: true }
+    ];
+
+    const OTHER_CANDIES = [
+      { name: 'Snickers', emoji: '🥜', isRoshen: false },
+      { name: 'Haribo', emoji: '🐻', isRoshen: false },
+      { name: 'Oreo', emoji: '🍪', isRoshen: false },
+      { name: 'Milka', emoji: '🟣', isRoshen: false },
+      { name: 'KitKat', emoji: '🟥', isRoshen: false },
+      { name: 'Twix', emoji: '🥢', isRoshen: false }
+    ];
+
+    // Етап 3: 3 твердження «Правда чи міф»
+    const TF_DATA = [
+      {
+        emoji: '🎂',
+        statement: 'Легендарний «Київський торт» створили на Київській кондитерській фабриці ще у 1956 році.',
+        isTrue: true,
+        explanation: 'Правда! Рецептуру з повітряно-горіховими коржами винайшли київські кондитери у 1956 році, і сьогодні цей торт — гастрономічна візитівка Києва та ROSHEN.'
+      },
+      {
+        emoji: '🌍',
+        statement: 'Солодощі ROSHEN продаються лише в Україні й не експортуються за межі Європи.',
+        isTrue: false,
+        explanation: 'Міф! Корпорація експортує продукцію у понад 50 країн світу — зокрема до країн ЄС, США, Канади, Близького Сходу та Азії.'
+      },
+      {
+        emoji: '🏪',
+        statement: 'ROSHEN має власну мережу фірмових магазинів із казковими вітринами, а також побудувала знаменитий світломузичний фонтан у Вінниці.',
+        isTrue: true,
+        explanation: 'Правда! Фірмові магазини ROSHEN стали впізнаваною частиною багатьох міст України, а Вінницький фонтан ROSHEN — одна з найпопулярніших туристичних локацій Поділля.'
+      }
+    ];
+
+    /* ============================================================
+       3. СТАН ГРИ ТА ПОСИЛАННЯ НА DOM
+       ============================================================ */
+    const state = {
+      score: 0,
+      totalCorrect: 0,
+      totalAttempts: 0,
+
+      // Етап 1
+      quizIndex: 0,
+      quizCorrect: 0,
+      quizAnswered: false,
+
+      // Етап 2 (Конвеєр)
+      conveyorRunning: false,
+      conveyorTimeLeft: 20,
+      conveyorDuration: 20,
+      conveyorLives: 3,
+      conveyorCombo: 0,
+      conveyorCaught: 0,
+      conveyorMistakes: 0,
+      conveyorItems: [],
+      conveyorLastFrame: 0,
+      conveyorSpawnTimer: 0,
+      conveyorRafId: null,
+      conveyorNextId: 1,
+      lastLaneIndex: 1,
+
+      // Етап 3 (Правда чи міф)
+      tfIndex: 0,
+      tfCorrect: 0,
+      tfAnswered: false
+    };
+
+    const DOM = {};
+
+    /**
+     * Кешує необхідні DOM-елементи після завантаження сторінки
+     */
+    function cacheDOM() {
+      DOM.appRoot = document.getElementById('app-root');
+      DOM.hudStages = document.getElementById('hud-stages');
+      DOM.hudScoreWrap = document.getElementById('hud-score-wrap');
+      DOM.hudScore = document.getElementById('hud-score');
+      DOM.dotStages = [
+        document.getElementById('dot-stage-1'),
+        document.getElementById('dot-stage-2'),
+        document.getElementById('dot-stage-3')
+      ];
+
+      DOM.btnSoundToggle = document.getElementById('btn-sound-toggle');
+      DOM.iconSoundOn = document.getElementById('icon-sound-on');
+      DOM.iconSoundOff = document.getElementById('icon-sound-off');
+
+      DOM.screens = {
+        start: document.getElementById('screen-start'),
+        quiz: document.getElementById('screen-quiz'),
+        conveyorIntro: document.getElementById('screen-conveyor-intro'),
+        conveyor: document.getElementById('screen-conveyor'),
+        tf: document.getElementById('screen-tf'),
+        result: document.getElementById('screen-result')
+      };
+
+      // Етап 1
+      DOM.quizCounter = document.getElementById('quiz-counter');
+      DOM.quizProgressBar = document.getElementById('quiz-progress-bar');
+      DOM.quizQuestion = document.getElementById('quiz-question');
+      DOM.quizOptions = document.getElementById('quiz-options');
+      DOM.quizFeedback = document.getElementById('quiz-feedback');
+      DOM.quizFeedbackTitle = document.getElementById('quiz-feedback-title');
+      DOM.quizFeedbackText = document.getElementById('quiz-feedback-text');
+      DOM.btnQuizNext = document.getElementById('btn-quiz-next');
+
+      // Етап 2
+      DOM.conveyorTimer = document.getElementById('conveyor-timer');
+      DOM.conveyorTimeBar = document.getElementById('conveyor-time-bar');
+      DOM.conveyorCombo = document.getElementById('conveyor-combo');
+      DOM.conveyorLives = document.getElementById('conveyor-lives');
+      DOM.conveyorStage = document.getElementById('conveyor-stage');
+      DOM.conveyorLanes = [
+        document.getElementById('conveyor-lane-0'),
+        document.getElementById('conveyor-lane-1')
+      ];
+      DOM.conveyorCaught = document.getElementById('conveyor-caught');
+      DOM.conveyorMistakes = document.getElementById('conveyor-mistakes');
+      DOM.conveyorDoneBox = document.getElementById('conveyor-done-box');
+      DOM.conveyorDoneTitle = document.getElementById('conveyor-done-title');
+      DOM.conveyorDoneDesc = document.getElementById('conveyor-done-desc');
+
+      // Етап 3
+      DOM.tfCounter = document.getElementById('tf-counter');
+      DOM.tfProgressBar = document.getElementById('tf-progress-bar');
+      DOM.tfEmoji = document.getElementById('tf-emoji');
+      DOM.tfStatement = document.getElementById('tf-statement');
+      DOM.btnTfTrue = document.getElementById('btn-tf-true');
+      DOM.btnTfFalse = document.getElementById('btn-tf-false');
+      DOM.tfFeedback = document.getElementById('tf-feedback');
+      DOM.tfFeedbackTitle = document.getElementById('tf-feedback-title');
+      DOM.tfFeedbackText = document.getElementById('tf-feedback-text');
+      DOM.btnTfNext = document.getElementById('btn-tf-next');
+
+      // Фінал
+      DOM.resultBadgeIcon = document.getElementById('result-badge-icon');
+      DOM.resultRank = document.getElementById('result-rank');
+      DOM.resultComment = document.getElementById('result-comment');
+      DOM.resultScore = document.getElementById('result-score');
+      DOM.resultAccuracy = document.getElementById('result-accuracy');
+      DOM.resStatQuiz = document.getElementById('res-stat-quiz');
+      DOM.resStatConveyor = document.getElementById('res-stat-conveyor');
+      DOM.resStatTf = document.getElementById('res-stat-tf');
+
+      // Кнопки переходів
+      DOM.btnStartGame = document.getElementById('btn-start-game');
+      DOM.btnStartConveyor = document.getElementById('btn-start-conveyor');
+      DOM.btnToStage3 = document.getElementById('btn-to-stage-3');
+      DOM.btnPlayAgain = document.getElementById('btn-play-again');
+
+      DOM.confettiCanvas = document.getElementById('confetti-canvas');
+    }
+
+    /* ============================================================
+       4. ДОПОМІЖНІ ФУНКЦІЇ ІНТЕРФЕЙСУ
+       ============================================================ */
+
+    /**
+     * Перемішує копію масиву (алгоритм Фішера — Єйтса)
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Перемикає активний екран гри
+     */
+    function showScreen(screenKey) {
+      Object.entries(DOM.screens).forEach(([key, el]) => {
+        if (key === screenKey) {
+          el.classList.remove('hidden');
+          // Перезапуск плавної анімації появи
+          el.classList.remove('screen-enter');
+          void el.offsetWidth;
+          el.classList.add('screen-enter');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      const inGame = screenKey !== 'start';
+      DOM.hudStages.classList.toggle('hidden', !inGame);
+      DOM.hudStages.classList.toggle('flex', inGame);
+      DOM.hudScoreWrap.classList.toggle('hidden', !inGame);
+      DOM.hudScoreWrap.classList.toggle('flex', inGame);
+
+      // Оновлення точок прогресу етапів
+      let stageNum = 0;
+      if (screenKey === 'quiz') stageNum = 1;
+      else if (screenKey === 'conveyorIntro' || screenKey === 'conveyor') stageNum = 2;
+      else if (screenKey === 'tf') stageNum = 3;
+      else if (screenKey === 'result') stageNum = 4;
+
+      DOM.dotStages.forEach((dot, idx) => {
+        const current = idx + 1;
+        dot.className = 'w-2.5 h-2.5 rounded-full transition-all ';
+        if (current < stageNum) {
+          dot.className += 'bg-[#1E8449]';
+        } else if (current === stageNum) {
+          dot.className += 'bg-[#9E1B32] scale-125 ring-2 ring-[#D4AF37]';
+        } else {
+          dot.className += 'bg-[#D4AF37]/35';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Оновлює лічильник балів у верхній панелі
+     */
+    function addScore(points) {
+      state.score = Math.max(0, state.score + points);
+      DOM.hudScore.textContent = state.score;
+    }
+
+    /**
+     * Викликає легке тремтіння ігрового контейнера при помилці
+     */
+    function triggerShake(targetEl) {
+      targetEl.classList.remove('shake-active');
+      void targetEl.offsetWidth;
+      targetEl.classList.add('shake-active');
+    }
+
+    /**
+     * Скидає стан гри для нового проходження
+     */
+    function resetGame() {
+      stopConveyorLoop();
+      Confetti.stop();
+
+      state.score = 0;
+      state.totalCorrect = 0;
+      state.totalAttempts = 0;
+
+      state.quizIndex = 0;
+      state.quizCorrect = 0;
+      state.quizAnswered = false;
+
+      state.conveyorRunning = false;
+      state.conveyorTimeLeft = state.conveyorDuration;
+      state.conveyorLives = 3;
+      state.conveyorCombo = 0;
+      state.conveyorCaught = 0;
+      state.conveyorMistakes = 0;
+      clearConveyorCards();
+
+      state.tfIndex = 0;
+      state.tfCorrect = 0;
+      state.tfAnswered = false;
+
+      DOM.hudScore.textContent = '0';
+    }
+
+    /* ============================================================
+       5. ЕТАП 1: ШВИДКИЙ КВІЗ
+       ============================================================ */
+    function startQuizStage() {
+      state.quizIndex = 0;
+      state.quizCorrect = 0;
+      showScreen('quiz');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_DATA[state.quizIndex];
+      state.quizAnswered = false;
+
+      DOM.quizCounter.textContent = `Питання ${state.quizIndex + 1} / ${QUIZ_DATA.length}`;
+      DOM.quizProgressBar.style.width = `${((state.quizIndex + 1) / QUIZ_DATA.length) * 100}%`;
+      DOM.quizQuestion.textContent = q.question;
+
+      // Приховуємо фідбек і кнопку "Далі"
+      DOM.quizFeedback.classList.add('hidden');
+      DOM.btnQuizNext.classList.add('hidden');
+
+      // Рендеримо перемішані варіанти відповідей
+      DOM.quizOptions.innerHTML = '';
+      const shuffledOptions = shuffleArray(q.options);
+      const letters = ['А', 'Б', 'В', 'Г'];
+
+      shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option';
+        btn.dataset.correct = opt.isCorrect ? '1' : '0';
+        btn.innerHTML = `
+          <span class="w-7 h-7 shrink-0 rounded-full bg-[#F6E9D8] text-[#9E1B32] font-extrabold text-xs flex items-center justify-center border border-[#D4AF37]/50">
+            ${letters[idx]}
+          </span>
+          <span class="flex-1">${opt.text}</span>
+        `;
+        btn.addEventListener('click', () => handleQuizAnswer(btn, opt.isCorrect, q.explanation));
+        DOM.quizOptions.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedBtn, isCorrect, explanation) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      state.totalAttempts += 1;
+
+      const allButtons = DOM.quizOptions.querySelectorAll('button');
+      allButtons.forEach((btn) => {
+        btn.disabled = true;
+        if (btn.dataset.correct === '1') {
+          btn.classList.add('correct');
+        } else if (btn === selectedBtn && !isCorrect) {
+          btn.classList.add('wrong');
+        } else {
+          btn.classList.add('dimmed');
+        }
+      });
+
+      DOM.quizFeedback.classList.remove('hidden', 'bg-[#EAF8F0]', 'border-[#27AE60]', 'text-[#145A32]', 'bg-[#FDEDEC]', 'border-[#C0392B]', 'text-[#78281F]');
+
+      if (isCorrect) {
+        state.quizCorrect += 1;
+        state.totalCorrect += 1;
+        addScore(100);
+        SoundFX.correct();
+
+        DOM.quizFeedback.classList.add('bg-[#EAF8F0]', 'border-[#27AE60]', 'text-[#145A32]');
+        DOM.quizFeedbackTitle.textContent = '✅ Правильно! +100 балів';
+      } else {
+        SoundFX.wrong();
+        triggerShake(DOM.screens.quiz);
+
+        DOM.quizFeedback.classList.add('bg-[#FDEDEC]', 'border-[#C0392B]', 'text-[#78281F]');
+        DOM.quizFeedbackTitle.textContent = '❌ Не зовсім так';
+      }
+
+      DOM.quizFeedbackText.textContent = explanation;
+      DOM.btnQuizNext.textContent = state.quizIndex < QUIZ_DATA.length - 1
+        ? 'Наступне питання →'
+        : 'Перейти до Етапу 2 🍬';
+      DOM.btnQuizNext.classList.remove('hidden');
+    }
+
+    function nextQuizStep() {
+      SoundFX.click();
+      if (state.quizIndex < QUIZ_DATA.length - 1) {
+        state.quizIndex += 1;
+        renderQuizQuestion();
+      } else {
+        SoundFX.stageComplete();
+        showScreen('conveyorIntro');
+      }
+    }
+
+    /* ============================================================
+       6. ЕТАП 2: КОНВЕЄР БРЕНДІВ (20-СЕКУНДНА АРКАДА)
+       ============================================================ */
+
+    function clearConveyorCards() {
+      state.conveyorItems.forEach((item) => {
+        if (item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
+      });
+      state.conveyorItems = [];
+      // Очищаємо спливаючі підписи, якщо залишилися
+      DOM.conveyorStage?.querySelectorAll('.floating-pop').forEach((el) => el.remove());
+    }
+
+    function stopConveyorLoop() {
+      state.conveyorRunning = false;
+      if (state.conveyorRafId !== null) {
+        cancelAnimationFrame(state.conveyorRafId);
+        state.conveyorRafId = null;
+      }
+    }
+
+    function startConveyorGame() {
+      clearConveyorCards();
+      showScreen('conveyor');
+
+      state.conveyorRunning = true;
+      state.conveyorTimeLeft = state.conveyorDuration;
+      state.conveyorLives = 3;
+      state.conveyorCombo = 0;
+      state.conveyorCaught = 0;
+      state.conveyorMistakes = 0;
+      state.conveyorSpawnTimer = 0.15; // Перша картка з'являється майже одразу
+      state.conveyorLastFrame = performance.now();
+
+      DOM.conveyorDoneBox.classList.add('hidden');
+      updateConveyorHUD();
+
+      // Повертаємо анімацію стрічок конвеєра
+      DOM.conveyorStage.querySelectorAll('.belt-surface').forEach((el) => {
+        el.style.animationPlayState = 'running';
+      });
+
+      state.conveyorRafId = requestAnimationFrame(conveyorLoop);
+    }
+
+    function updateConveyorHUD() {
+      DOM.conveyorTimer.textContent = `${Math.max(0, state.conveyorTimeLeft).toFixed(1)}с`;
+      const pct = Math.max(0, (state.conveyorTimeLeft / state.conveyorDuration) * 100);
+      DOM.conveyorTimeBar.style.width = `${pct}%`;
+
+      const mult = Math.min(4, 1 + Math.floor(state.conveyorCombo / 2));
+      DOM.conveyorCombo.textContent = `Комбо x${mult}`;
+      DOM.conveyorCombo.style.transform = mult > 1 ? 'scale(1.08)' : 'scale(1)';
+
+      const fullHearts = '❤️'.repeat(Math.max(0, state.conveyorLives));
+      const emptyHearts = '🖤'.repeat(Math.max(0, 3 - state.conveyorLives));
+      DOM.conveyorLives.textContent = fullHearts + emptyHearts;
+
+      DOM.conveyorCaught.textContent = state.conveyorCaught;
+      DOM.conveyorMistakes.textContent = state.conveyorMistakes;
+    }
+
+    /**
+     * Створює нову картку солодощів на одній із двох стрічок конвеєра
+     */
+    function spawnConveyorCard() {
+      // Чергуємо доріжки, щоб картки не перекривали одна одну
+      const laneIndex = state.lastLaneIndex === 0 ? 1 : 0;
+      state.lastLaneIndex = laneIndex;
+
+      const laneEl = DOM.conveyorLanes[laneIndex];
+      const laneWidth = laneEl.clientWidth || 340;
+      const cardWidth = 126;
+
+      // Перевіряємо, щоб біля точки появи було достатньо місця
+      const direction = laneIndex === 0 ? 1 : -1;
+      const startX = direction === 1 ? -cardWidth - 8 : laneWidth + 8;
+
+      const tooClose = state.conveyorItems.some((item) => {
+        if (item.laneIndex !== laneIndex || item.resolved) return false;
+        return Math.abs(item.x - startX) < cardWidth + 24;
+      });
+      if (tooClose) return;
+
+      // 60% шансів, що це продукція ROSHEN, 40% — інший бренд
+      const pickRoshen = Math.random() < 0.6;
+      const pool = pickRoshen ? ROSHEN_CANDIES : OTHER_CANDIES;
+      const data = pool[Math.floor(Math.random() * pool.length)];
+
+      // Швидкість залежить від ширини екрана та трохи зростає до кінця раунду
+      const progressBoost = 1 + ((state.conveyorDuration - state.conveyorTimeLeft) / state.conveyorDuration) * 0.35;
+      const baseSpeed = Math.max(105, laneWidth * 0.33);
+      const speed = baseSpeed * progressBoost * (0.94 + Math.random() * 0.14);
+
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'candy-card';
+      el.innerHTML = `
+        <span class="text-3xl leading-none mb-1 pointer-events-none">${data.emoji}</span>
+        <span class="text-[11px] font-extrabold text-[#3B1E14] leading-tight pointer-events-none">${data.name}</span>
+      `;
+      el.style.transform = `translate3d(${startX}px, 0, 0)`;
+
+      const itemObj = {
+        id: state.conveyorNextId++,
+        laneIndex,
+        direction,
+        x: startX,
+        width: cardWidth,
+        speed,
+        data,
+        el,
+        resolved: false
+      };
+
+      // Використовуємо pointerdown для миттєвої реакції на сенсорних екранах
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleConveyorTap(itemObj);
+      });
+
+      laneEl.appendChild(el);
+      state.conveyorItems.push(itemObj);
+    }
+
+    /**
+     * Обробка натискання на картку на конвеєрі
+     */
+    function handleConveyorTap(item) {
+      if (!state.conveyorRunning || item.resolved) return;
+      item.resolved = true;
+      state.totalAttempts += 1;
+
+      const laneEl = DOM.conveyorLanes[item.laneIndex];
+      const popupX = item.x + item.width / 2;
+      const popupY = item.laneIndex === 0 ? 54 : 185;
+
+      // Зберігаємо поточну позицію в CSS-змінній для плавної анімації зникнення
+      item.el.style.setProperty('--card-tx', `translate3d(${item.x}px, 0, 0)`);
+
+      if (item.data.isRoshen) {
+        state.conveyorCaught += 1;
+        state.totalCorrect += 1;
+        state.conveyorCombo += 1;
+
+        const mult = Math.min(4, 1 + Math.floor(state.conveyorCombo / 2));
+        const earned = 40 * mult;
+        addScore(earned);
+        SoundFX.comboCatch(state.conveyorCombo);
+
+        item.el.classList.add('hit-good');
+        spawnFloatingPopup(`+${earned}${mult > 1 ? ' 🔥' : ''}`, popupX, popupY, '#2ECC71');
+      } else {
+        state.conveyorMistakes += 1;
+        state.conveyorCombo = 0;
+        state.conveyorLives -= 1;
+        addScore(-25);
+        SoundFX.wrong();
+        triggerShake(DOM.conveyorStage);
+
+        item.el.classList.add('hit-bad');
+        spawnFloatingPopup('-25 ❌', popupX, popupY, '#FF6B6B');
+
+        if (state.conveyorLives <= 0) {
+          updateConveyorHUD();
+          finishConveyorStage(true);
+          return;
+        }
+      }
+
+      updateConveyorHUD();
+
+      // Видаляємо DOM-елемент картки після анімації
+      setTimeout(() => {
+        if (item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
+      }, 330);
+    }
+
+    /**
+     * Показує спливаючий текст балів над місцем натискання
+     */
+    function spawnFloatingPopup(text, x, y, color) {
+      const pop = document.createElement('div');
+      pop.className = 'floating-pop';
+      pop.textContent = text;
+      pop.style.left = `${Math.max(40, Math.min((DOM.conveyorStage.clientWidth || 320) - 40, x))}px`;
+      pop.style.top = `${y}px`;
+      pop.style.color = color;
+      DOM.conveyorStage.appendChild(pop);
+      setTimeout(() => pop.remove(), 750);
+    }
+
+    /**
+     * Головний цикл анімації конвеєра (60 FPS)
+     */
+    function conveyorLoop(now) {
+      if (!state.conveyorRunning) return;
+
+      const dt = Math.min(0.05, (now - state.conveyorLastFrame) / 1000);
+      state.conveyorLastFrame = now;
+
+      // Зворотний відлік 20 секунд
+      state.conveyorTimeLeft -= dt;
+      if (state.conveyorTimeLeft <= 0) {
+        state.conveyorTimeLeft = 0;
+        updateConveyorHUD();
+        finishConveyorStage(false);
+        return;
+      }
+
+      // Генерація нових карток кожні ~0.62–0.85 сек
+      state.conveyorSpawnTimer -= dt;
+      if (state.conveyorSpawnTimer <= 0) {
+        spawnConveyorCard();
+        state.conveyorSpawnTimer = 0.62 + Math.random() * 0.24;
+      }
+
+      // Рух карток по стрічках
+      for (let i = state.conveyorItems.length - 1; i >= 0; i--) {
+        const item = state.conveyorItems[i];
+        if (item.resolved) continue;
+
+        item.x += item.direction * item.speed * dt;
+        item.el.style.transform = `translate3d(${item.x}px, 0, 0)`;
+
+        const laneWidth = DOM.conveyorLanes[item.laneIndex].clientWidth || 340;
+        const offScreen =
+          (item.direction === 1 && item.x > laneWidth + 30) ||
+          (item.direction === -1 && item.x < -item.width - 30);
+
+        if (offScreen) {
+          if (item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
+          state.conveyorItems.splice(i, 1);
+        }
+      }
+
+      updateConveyorHUD();
+      state.conveyorRafId = requestAnimationFrame(conveyorLoop);
+    }
+
+    /**
+     * Завершує етап конвеєра та показує підсумок раунду
+     */
+    function finishConveyorStage(outOfLives) {
+      stopConveyorLoop();
+
+      // Зупиняємо рух стрічки
+      DOM.conveyorStage.querySelectorAll('.belt-surface').forEach((el) => {
+        el.style.animationPlayState = 'paused';
+      });
+
+      // Робимо залишені картки неактивними
+      state.conveyorItems.forEach((item) => {
+        item.resolved = true;
+        item.el.style.opacity = '0.45';
+        item.el.style.pointerEvents = 'none';
+      });
+
+      SoundFX.stageComplete();
+
+      if (outOfLives) {
+        DOM.conveyorDoneTitle.textContent = 'Увага! Закінчилися життя 💔';
+        DOM.conveyorDoneDesc.textContent = `Ти встиг зібрати ${state.conveyorCaught} солодощів ROSHEN. Рушаймо далі до фінального етапу!`;
+      } else {
+        DOM.conveyorDoneTitle.textContent = 'Чудова зміна на фабриці! 🎉';
+        DOM.conveyorDoneDesc.textContent = `Зібрано ${state.conveyorCaught} смаколиків ROSHEN, помилок — ${state.conveyorMistakes}. Попереду фінальний раунд!`;
+      }
+
+      DOM.conveyorDoneBox.classList.remove('hidden');
+    }
+
+    /* ============================================================
+       7. ЕТАП 3: ПРАВДА ЧИ МІФ
+       ============================================================ */
+    function startTfStage() {
+      SoundFX.click();
+      state.tfIndex = 0;
+      state.tfCorrect = 0;
+      showScreen('tf');
+      renderTfStatement();
+    }
+
+    function renderTfStatement() {
+      const item = TF_DATA[state.tfIndex];
+      state.tfAnswered = false;
+
+      DOM.tfCounter.textContent = `Факт ${state.tfIndex + 1} / ${TF_DATA.length}`;
+      DOM.tfProgressBar.style.width = `${((state.tfIndex + 1) / TF_DATA.length) * 100}%`;
+      DOM.tfEmoji.textContent = item.emoji;
+      DOM.tfStatement.textContent = item.statement;
+
+      DOM.btnTfTrue.disabled = false;
+      DOM.btnTfFalse.disabled = false;
+      DOM.btnTfTrue.style.opacity = '1';
+      DOM.btnTfFalse.style.opacity = '1';
+
+      DOM.tfFeedback.classList.add('hidden');
+      DOM.btnTfNext.classList.add('hidden');
+    }
+
+    function handleTfChoice(userChoseTrue) {
+      if (state.tfAnswered) return;
+      state.tfAnswered = true;
+      state.totalAttempts += 1;
+
+      const item = TF_DATA[state.tfIndex];
+      const isCorrect = userChoseTrue === item.isTrue;
+
+      DOM.btnTfTrue.disabled = true;
+      DOM.btnTfFalse.disabled = true;
+      DOM.btnTfTrue.style.opacity = item.isTrue ? '1' : '0.42';
+      DOM.btnTfFalse.style.opacity = !item.isTrue ? '1' : '0.42';
+
+      DOM.tfFeedback.classList.remove('hidden', 'bg-[#EAF8F0]', 'border-[#27AE60]', 'text-[#145A32]', 'bg-[#FDEDEC]', 'border-[#C0392B]', 'text-[#78281F]');
+
+      if (isCorrect) {
+        state.tfCorrect += 1;
+        state.totalCorrect += 1;
+        addScore(100);
+        SoundFX.correct();
+
+        DOM.tfFeedback.classList.add('bg-[#EAF8F0]', 'border-[#27AE60]', 'text-[#145A32]');
+        DOM.tfFeedbackTitle.textContent = '✅ Точно в ціль! +100 балів';
+      } else {
+        SoundFX.wrong();
+        triggerShake(DOM.screens.tf);
+
+        DOM.tfFeedback.classList.add('bg-[#FDEDEC]', 'border-[#C0392B]', 'text-[#78281F]');
+        DOM.tfFeedbackTitle.textContent = '❌ Цього разу помилка';
+      }
+
+      DOM.tfFeedbackText.textContent = item.explanation;
+      DOM.btnTfNext.textContent = state.tfIndex < TF_DATA.length - 1
+        ? 'Наступний факт →'
+        : 'Дізнатися свій результат 🏆';
+      DOM.btnTfNext.classList.remove('hidden');
+    }
+
+    function nextTfStep() {
+      SoundFX.click();
+      if (state.tfIndex < TF_DATA.length - 1) {
+        state.tfIndex += 1;
+        renderTfStatement();
+      } else {
+        showFinalResult();
+      }
+    }
+
+    /* ============================================================
+       8. ФІНАЛЬНИЙ ЕКРАН ТА ПРИСВОЄННЯ ЗВАННЯ
+       ============================================================ */
+    function showFinalResult() {
+      showScreen('result');
+      SoundFX.victoryFanfare();
+
+      const accuracy = state.totalAttempts > 0
+        ? Math.round((state.totalCorrect / state.totalAttempts) * 100)
+        : 0;
+
+      // Визначення почесного звання
+      let rank = '';
+      let icon = '';
+      let comment = '';
+
+      if (accuracy >= 80 && state.score >= 850) {
+        rank = 'Головний шоколатьє';
+        icon = '🏆';
+        comment = 'Блискуче! Ти досконало знаєш географію, історію та улюблені смаки української корпорації ROSHEN!';
+      } else if (accuracy >= 55 && state.score >= 450) {
+        rank = 'Майстер-кондитер';
+        icon = '🎖️';
+        comment = 'Чудовий результат! Ти впевнено орієнтуєшся у брендах та фактах про українське виробництво!';
+      } else {
+        rank = 'Юний дегустатор';
+        icon = '🍬';
+        comment = 'Гарний початок солодкої експедиції! Спробуй зіграти ще раз, щоб побити рекорд і здобути золото!';
+      }
+
+      DOM.resultBadgeIcon.textContent = icon;
+      DOM.resultRank.textContent = rank;
+      DOM.resultComment.textContent = comment;
+
+      DOM.resStatQuiz.textContent = `${state.quizCorrect} / ${QUIZ_DATA.length}`;
+      DOM.resStatConveyor.textContent = `${state.conveyorCaught} шт.`;
+      DOM.resStatTf.textContent = `${state.tfCorrect} / ${TF_DATA.length}`;
+
+      // Плавна анімація підрахунку балів та точності
+      animateNumber(DOM.resultScore, 0, state.score, 850, '');
+      animateNumber(DOM.resultAccuracy, 0, accuracy, 850, '%');
+
+      // Запуск святкового конфетті на Canvas
+      Confetti.start();
+    }
+
+    function animateNumber(el, from, to, duration, suffix) {
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = Math.round(from + (to - from) * eased);
+        el.textContent = `${val}${suffix}`;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ============================================================
+       9. АНІМАЦІЯ КОНФЕТТІ НА АДАПТИВНОМУ CANVAS
+       ============================================================ */
+    const Confetti = {
+      ctx: null,
+      particles: [],
+      rafId: null,
+      running: false,
+      colors: ['#9E1B32', '#D4AF37', '#F4DC82', '#3B1E14', '#FFFFFF', '#E67E22'],
+
+      resize() {
+        const canvas = DOM.confettiCanvas;
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        if (this.ctx) {
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      },
+
+      start() {
+        const canvas = DOM.confettiCanvas;
+        if (!canvas) return;
+        this.ctx = canvas.getContext('2d');
+        canvas.style.display = 'block';
+        this.resize();
+
+        this.particles = [];
+        const count = Math.min(110, Math.max(60, Math.floor(window.innerWidth / 5)));
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: Math.random() * window.innerWidth,
+            y: -20 - Math.random() * window.innerHeight * 0.7,
+            w: 6 + Math.random() * 7,
+            h: 4 + Math.random() * 5,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: 2.0 + Math.random() * 3.0,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.16,
+            color: this.colors[Math.floor(Math.random() * this.colors.length)],
+            shape: Math.random() < 0.72 ? 'rect' : 'circle'
+          });
+        }
+
+        this.running = true;
+        this.loop();
+      },
+
+      loop() {
+        if (!this.running || !this.ctx) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        this.ctx.clearRect(0, 0, w, h);
+
+        this.particles.forEach((p) => {
+          p.x += p.vx + Math.sin(p.y * 0.02) * 0.6;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.y > h + 20) {
+            p.y = -16;
+            p.x = Math.random() * w;
+          }
+
+          this.ctx.save();
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate(p.rot);
+          this.ctx.fillStyle = p.color;
+
+          if (p.shape === 'rect') {
+            this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          } else {
+            this.ctx.beginPath();
+            this.ctx.arc(0, 0, p.h * 0.7, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+          this.ctx.restore();
+        });
+
+        this.rafId = requestAnimationFrame(() => this.loop());
+      },
+
+      stop() {
+        this.running = false;
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        if (DOM.confettiCanvas) {
+          DOM.confettiCanvas.style.display = 'none';
+        }
+      }
+    };
+
+    /* ============================================================
+       10. ПРИВ'ЯЗКА ПОДІЙ ТА ЗАПУСК ПІСЛЯ ЗАВАНТАЖЕННЯ ВІКНА
+       ============================================================ */
+    function bindEvents() {
+      // Перемикач звуку
+      DOM.btnSoundToggle.addEventListener('click', () => {
+        SoundFX.enabled = !SoundFX.enabled;
+        DOM.iconSoundOn.classList.toggle('hidden', !SoundFX.enabled);
+        DOM.iconSoundOff.classList.toggle('hidden', SoundFX.enabled);
+        if (SoundFX.enabled) {
+          SoundFX.click();
+        }
+      });
+
+      // Старт гри
+      DOM.btnStartGame.addEventListener('click', () => {
+        SoundFX.ensureContext();
+        SoundFX.click();
+        resetGame();
+        startQuizStage();
+      });
+
+      // Етап 1 -> наступне питання
+      DOM.btnQuizNext.addEventListener('click', nextQuizStep);
+
+      // Етап 2 -> запуск конвеєра
+      DOM.btnStartConveyor.addEventListener('click', () => {
+        SoundFX.click();
+        startConveyorGame();
+      });
+
+      // Етап 2 -> перехід до етапу 3
+      DOM.btnToStage3.addEventListener('click', startTfStage);
+
+      // Етап 3 -> Правда / Міф
+      DOM.btnTfTrue.addEventListener('click', () => handleTfChoice(true));
+      DOM.btnTfFalse.addEventListener('click', () => handleTfChoice(false));
+      DOM.btnTfNext.addEventListener('click', nextTfStep);
+
+      // Зіграти ще раз
+      DOM.btnPlayAgain.addEventListener('click', () => {
+        SoundFX.click();
+        resetGame();
+        startQuizStage();
+      });
+
+      // Адаптація Canvas при зміні розміру екрана
+      window.addEventListener('resize', () => {
+        if (Confetti.running) Confetti.resize();
+      });
+    }
+
+    window.onload = function () {
+      try {
+        cacheDOM();
+        bindEvents();
+        showScreen('start');
+      } catch (error) {
+        console.error('Помилка ініціалізації гри:', error);
+      }
+    };
+  </script>
+</body>
+</html>
